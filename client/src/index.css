@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ─────────────────────────────────── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-light-50 text-slate-900 dark:bg-dark-900 dark:text-gray-100 
+           min-h-screen antialiased transition-colors duration-300;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a4a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5c;
+  }
+}
+
+/* ─── Component Classes ──────────────────────────── */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/70 dark:bg-surface/80 backdrop-blur-xl 
+           border border-light-200 dark:border-surface-border/50
+           rounded-2xl shadow-card-light dark:shadow-card transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply shadow-glow dark:shadow-card-hover border-accent-purple/30 -translate-y-1;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-accent-gradient;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-white
+           bg-accent-gradient shadow-glow transition-all duration-300
+           hover:shadow-glow-lg hover:scale-[1.02] active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white
+           bg-surface border border-surface-border
+           transition-all duration-300
+           hover:border-accent-purple/50 hover:shadow-glow
+           active:scale-[0.98];
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 bg-dark-700 border border-surface-border
+           rounded-xl text-white placeholder-gray-500
+           focus:outline-none focus:border-accent-purple/50 focus:shadow-glow
+           transition-all duration-300;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-gradient-to-r from-surface via-surface-light to-surface
+           bg-[length:200%_100%] animate-shimmer rounded-xl;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* NFT image container */
+  .nft-image {
+    @apply w-full aspect-square object-cover rounded-xl;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+           bg-accent-purple/20 text-accent-purple border border-accent-purple/30;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply text-center p-6 glass-card;
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────── */
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Gradient border effect */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6, #06b6d4);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Animated background mesh */
+  .bg-mesh {
+    background-image: radial-gradient(
+        at 40% 20%,
+        rgba(124, 58, 237, 0.15) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 0%,
+        rgba(59, 130, 246, 0.1) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 50%,
+        rgba(6, 182, 212, 0.08) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 50%,
+        rgba(236, 72, 153, 0.08) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 100%,
+        rgba(124, 58, 237, 0.1) 0px,
+        transparent 50%
+      );
+  }
+}
+
+/* ─── Toast Styles ───────────────────────────────── */
+.toast-custom {
+  background: #111128 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #2a2a4a !important;
+  border-radius: 12px !important;
+}
