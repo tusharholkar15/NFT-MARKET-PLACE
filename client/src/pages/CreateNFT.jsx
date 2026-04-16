@@ -23,6 +23,8 @@ import {
   HiInformationCircle,
 } from "react-icons/hi";
 import { FaEthereum } from "react-icons/fa";
+import { IoRocketOutline } from "react-icons/io5";
+import { motion, AnimatePresence } from "framer-motion";
 import { useWeb3 } from "../context/Web3Context";
 import { uploadFileToIPFS, uploadJSONToIPFS } from "../utils/pinata";
 import { MARKETPLACE_ADDRESS } from "../utils/constants";
@@ -253,68 +255,99 @@ const CreateNFT = () => {
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-16 bg-light-50 dark:bg-dark-900 transition-colors duration-300">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen pt-24 pb-16 bg-light-50 dark:bg-dark-900 transition-colors duration-500"
+    >
       {/* Full-screen loader during creation */}
-      {isLoading && <Loader message={loadingMessage} fullScreen />}
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <Loader message={loadingMessage} fullScreen />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <div className="section-container max-w-4xl">
+      <div className="section-container max-w-4xl relative z-10">
         {/* Page Header */}
-        <div className="mb-10 animate-slide-up">
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-3">Create New NFT</h1>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 text-center md:text-left"
+        >
+          <h1 className="text-4xl md:text-5xl font-black font-display text-slate-900 dark:text-white mb-3 tracking-tight">Create New NFT</h1>
           <p className="text-slate-600 dark:text-gray-400 text-lg">
-            Upload your artwork, set your price, and list it on the marketplace
+            Upload your artwork, set your metadata, and list it instantly.
           </p>
-        </div>
+        </motion.div>
 
         {/* Progress Steps */}
-        {isLoading && (
-          <div className="mb-10 animate-fade-in">
-            <div className="flex items-center justify-between">
-              {STEPS.map((step, i) => (
-                <div
-                  key={step.label}
-                  className="flex-1 flex flex-col items-center relative"
-                >
-                  {/* Connector line */}
-                  {i > 0 && (
-                    <div
-                      className={`absolute top-5 -left-1/2 w-full h-0.5 ${
-                        i <= currentStep ? "bg-accent-purple" : "bg-surface-border"
-                      } transition-colors duration-500`}
-                    />
-                  )}
-                  {/* Step circle */}
+        <AnimatePresence>
+          {isLoading && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mb-10 overflow-hidden"
+            >
+              <div className="flex items-center justify-between">
+                {STEPS.map((step, i) => (
                   <div
-                    className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center
-                                transition-all duration-500 ${
-                                  i < currentStep
-                                    ? "bg-accent-purple text-white"
-                                    : i === currentStep
-                                    ? "bg-accent-gradient text-white shadow-glow animate-pulse-glow"
-                                    : "bg-surface border border-surface-border text-gray-500"
-                                }`}
+                    key={step.label}
+                    className="flex-1 flex flex-col items-center relative"
                   >
-                    <step.icon className="text-lg" />
+                    {/* Connector line */}
+                    {i > 0 && (
+                      <div
+                        className={`absolute top-5 -left-1/2 w-full h-0.5 ${i <= currentStep ? "bg-accent-purple" : "bg-light-200 dark:bg-white/10"
+                          } transition-colors duration-500`}
+                      />
+                    )}
+                    {/* Step circle */}
+                    <div
+                      className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center
+                                  transition-all duration-500 shadow-sm ${i < currentStep
+                          ? "bg-accent-purple text-white shadow-glow"
+                          : i === currentStep
+                            ? "bg-accent-gradient text-white shadow-glow-lg animate-pulse-glow"
+                            : "bg-white dark:bg-surface border border-light-200 dark:border-white/10 text-slate-400"
+                        }`}
+                    >
+                      <step.icon className="text-lg" />
+                    </div>
+                    {/* Step label */}
+                    <span
+                      className={`mt-3 text-[10px] sm:text-xs font-bold uppercase tracking-wider ${i <= currentStep ? "text-slate-900 dark:text-white" : "text-slate-400"
+                        }`}
+                    >
+                      {step.label}
+                    </span>
                   </div>
-                  {/* Step label */}
-                  <span
-                    className={`mt-2 text-xs font-medium ${
-                      i <= currentStep ? "text-slate-900 dark:text-white" : "text-slate-400 dark:text-gray-500"
-                    }`}
-                  >
-                    {step.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        <form onSubmit={handleCreate} className="space-y-8 animate-slide-up">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <motion.form
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          onSubmit={handleCreate}
+          className="space-y-8 glass-card p-6 md:p-10 shadow-card-light dark:shadow-card-hover border-light-200 dark:border-white/5"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* ── Left: Image Upload ── */}
             <div className="space-y-4">
-              <label className="block text-sm font-medium text-slate-700 dark:text-gray-300">
+              <label className="block text-sm font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300">
                 Upload Artwork <span className="text-red-400">*</span>
               </label>
               <div
@@ -322,39 +355,38 @@ const CreateNFT = () => {
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`relative aspect-square rounded-2xl border-2 border-dashed
-                           cursor-pointer transition-all duration-300 overflow-hidden
-                           flex items-center justify-center ${
-                             isDragging
-                               ? "border-accent-purple bg-accent-purple/10 scale-[1.02]"
-                               : preview
-                               ? "border-surface-border"
-                               : "border-surface-border hover:border-accent-purple/50 hover:bg-surface/30"
-                           }`}
+                className={`relative aspect-square rounded-3xl border-2 border-dashed
+                           cursor-pointer transition-all duration-500 focus-within:ring-4 ring-accent-purple/20 overflow-hidden
+                           flex items-center justify-center ${isDragging
+                    ? "border-accent-purple bg-accent-purple/5 scale-[1.02]"
+                    : preview
+                      ? "border-transparent shadow-md"
+                      : "border-light-300 dark:border-white/20 hover:border-accent-purple/50 bg-light-50 dark:bg-white/5"
+                  }`}
                 id="upload-area"
               >
                 {preview ? (
-                  <>
+                  <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="w-full h-full">
                     <img
                       src={preview}
                       alt="Preview"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-dark-900/60 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <p className="text-white font-medium">Click to change</p>
+                    <div className="absolute inset-0 bg-dark-900/60 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                      <p className="text-white font-bold font-display tracking-widest uppercase text-sm">Click to change</p>
                     </div>
-                  </>
+                  </motion.div>
                 ) : (
-                  <div className="text-center p-8 space-y-4">
-                    <div className="w-16 h-16 mx-auto rounded-2xl bg-surface flex items-center justify-center">
-                      <HiPhotograph className="text-3xl text-accent-purple" />
+                  <div className="text-center p-8 space-y-5">
+                    <div className="w-20 h-20 mx-auto rounded-full bg-white dark:bg-dark-800 shadow-sm flex items-center justify-center border border-light-200 dark:border-white/10 group-hover:scale-110 transition-transform duration-500">
+                      <HiPhotograph className="text-4xl text-accent-purple" />
                     </div>
                     <div>
-                      <p className="text-slate-900 dark:text-white font-medium">
-                        Drag & drop or click to upload
+                      <p className="text-slate-900 dark:text-white font-semibold text-lg">
+                        Drag & drop or browse
                       </p>
-                      <p className="text-slate-500 dark:text-gray-500 text-sm mt-1">
-                        JPEG, PNG, GIF, SVG, WebP • Max 50MB
+                      <p className="text-slate-500 dark:text-gray-400 text-sm mt-2">
+                        Supports JPEG, PNG, GIF, WEBP.<br />Max file size 50MB.
                       </p>
                     </div>
                   </div>
@@ -376,7 +408,7 @@ const CreateNFT = () => {
               <div>
                 <label
                   htmlFor="nft-name"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-2.5"
                 >
                   Name <span className="text-red-400">*</span>
                 </label>
@@ -386,8 +418,8 @@ const CreateNFT = () => {
                   id="nft-name"
                   value={formData.name}
                   onChange={handleInputChange}
-                  placeholder="e.g., Cosmic Dreamer #001"
-                  className="input-field"
+                  placeholder="e.g., Ethereal Dreams #01"
+                  className="input-field !bg-white/80 dark:!bg-dark-800/80"
                   maxLength={100}
                 />
               </div>
@@ -396,7 +428,7 @@ const CreateNFT = () => {
               <div>
                 <label
                   htmlFor="nft-description"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-2.5"
                 >
                   Description <span className="text-red-400">*</span>
                 </label>
@@ -405,41 +437,41 @@ const CreateNFT = () => {
                   id="nft-description"
                   value={formData.description}
                   onChange={handleInputChange}
-                  placeholder="Describe your NFT, its story, and what makes it unique..."
+                  placeholder="Tell the story of your artwork..."
                   rows={4}
-                  className="input-field resize-none"
+                  className="input-field resize-none !bg-white/80 dark:!bg-dark-800/80"
                   maxLength={500}
                 />
-                <p className="text-xs text-gray-500 mt-1">
-                  {formData.description.length}/500
-                </p>
+                <div className="flex justify-end mt-1.5">
+                  <p className="text-xs text-slate-400 font-mono">
+                    {formData.description.length}/500
+                  </p>
+                </div>
               </div>
 
               {/* Listing Type & Pricing */}
               <div className="space-y-4">
-                <label className="block text-sm font-medium text-gray-300">
-                  Listing Type <span className="text-red-400">*</span>
+                <label className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300">
+                  Listing Form <span className="text-red-400">*</span>
                 </label>
                 <div className="grid grid-cols-2 gap-4">
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, listingType: 'fixed' }))}
-                    className={`p-4 rounded-xl border transition-all ${
-                      formData.listingType === 'fixed'
-                        ? 'border-accent-purple bg-accent-purple/10 text-white'
-                        : 'border-surface-border bg-surface text-gray-500'
-                    }`}
+                    className={`p-4 rounded-xl border-2 transition-all duration-300 font-semibold ${formData.listingType === 'fixed'
+                        ? 'border-accent-purple bg-accent-purple/10 text-accent-purple shadow-sm'
+                        : 'border-light-200 dark:border-white/10 bg-white dark:bg-surface text-slate-500 hover:border-accent-purple/30'
+                      }`}
                   >
                     Fixed Price
                   </button>
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, listingType: 'auction' }))}
-                    className={`p-4 rounded-xl border transition-all ${
-                      formData.listingType === 'auction'
-                        ? 'border-accent-purple bg-accent-purple/10 text-accent-purple font-bold'
-                        : 'border-light-200 dark:border-surface-border bg-white dark:bg-surface text-slate-500 dark:text-gray-500'
-                    }`}
+                    className={`p-4 rounded-xl border-2 transition-all duration-300 font-semibold ${formData.listingType === 'auction'
+                        ? 'border-accent-purple bg-accent-purple/10 text-accent-purple shadow-sm'
+                        : 'border-light-200 dark:border-white/10 bg-white dark:bg-surface text-slate-500 hover:border-accent-purple/30'
+                      }`}
                   >
                     Timed Auction
                   </button>
@@ -450,12 +482,12 @@ const CreateNFT = () => {
               <div>
                 <label
                   htmlFor="nft-price"
-                  className="block text-sm font-medium text-gray-300 mb-2"
+                  className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-2.5"
                 >
                   {formData.listingType === 'auction' ? 'Reserve Price' : 'Sale Price'} <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
-                  <FaEthereum className="absolute left-4 top-1/2 -translate-y-1/2 text-accent-purple text-lg" />
+                  <FaEthereum className="absolute left-5 top-1/2 -translate-y-1/2 text-accent-cyan text-xl" />
                   <input
                     type="number"
                     name="price"
@@ -465,108 +497,111 @@ const CreateNFT = () => {
                     placeholder="0.05"
                     step="0.001"
                     min="0.001"
-                    className="input-field pl-11"
+                    className="input-field pl-12 text-lg font-mono !bg-white/80 dark:!bg-dark-800/80"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                  <span className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-500 font-bold uppercase tracking-widest text-sm">
                     ETH
                   </span>
                 </div>
               </div>
 
-              {/* Duration (only for auctions) */}
-              {formData.listingType === 'auction' && (
-                <div className="animate-slide-down">
-                  <label htmlFor="nft-duration" className="block text-sm font-medium text-gray-300 mb-2">
-                    Auction Duration (Days)
-                  </label>
-                  <select
-                    name="duration"
-                    id="nft-duration"
-                    value={formData.duration}
-                    onChange={handleInputChange}
-                    className="input-field"
-                  >
-                    <option value="1">1 Day</option>
-                    <option value="3">3 Days</option>
-                    <option value="7">7 Days</option>
-                    <option value="30">30 Days</option>
-                  </select>
-                </div>
-              )}
+              {/* Duration & Royalty Flex Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {/* Duration */}
+                <AnimatePresence>
+                  {formData.listingType === 'auction' && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <label htmlFor="nft-duration" className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-2.5">
+                        Duration (Days)
+                      </label>
+                      <select
+                        name="duration"
+                        id="nft-duration"
+                        value={formData.duration}
+                        onChange={handleInputChange}
+                        className="input-field !bg-white/80 dark:!bg-dark-800/80"
+                      >
+                        <option value="1">1 Day</option>
+                        <option value="3">3 Days</option>
+                        <option value="7">7 Days</option>
+                        <option value="30">30 Days</option>
+                      </select>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
-              {/* Royalty */}
-              <div>
-                <label
-                  htmlFor="nft-royalty"
-                  className="block text-sm font-medium text-gray-300 mb-2"
-                >
-                  Royalty Fee
-                </label>
-                <div className="relative">
-                  <input
-                    type="number"
-                    name="royalty"
-                    id="nft-royalty"
-                    value={formData.royalty}
-                    onChange={handleInputChange}
-                    placeholder="2.5"
-                    step="0.5"
-                    min="0"
-                    max="10"
-                    className="input-field pr-12"
-                  />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
-                    %
-                  </span>
-                </div>
-                <div className="flex items-start gap-2 mt-2">
-                  <HiInformationCircle className="text-accent-blue text-sm mt-0.5 flex-shrink-0" />
-                  <p className="text-xs text-gray-500">
-                    You'll receive this percentage on every secondary sale (EIP-2981).
-                    Maximum 10%.
-                  </p>
+                {/* Royalty */}
+                <div>
+                  <label
+                    htmlFor="nft-royalty"
+                    className="block text-xs font-bold font-display uppercase tracking-widest text-slate-700 dark:text-gray-300 mb-2.5 flex items-center gap-1.5"
+                  >
+                    Royalty <HiInformationCircle className="text-accent-blue" title="Earnings on secondary market sales (max 10%)" />
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="number"
+                      name="royalty"
+                      id="nft-royalty"
+                      value={formData.royalty}
+                      onChange={handleInputChange}
+                      placeholder="2.5"
+                      step="0.5"
+                      min="0"
+                      max="10"
+                      className="input-field pr-12 font-mono !bg-white/80 dark:!bg-dark-800/80"
+                    />
+                    <span className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-500 font-bold uppercase text-sm">
+                      %
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Listing Fee Info */}
-              <div className="p-4 rounded-xl bg-white dark:bg-surface border border-light-200 dark:border-surface-border space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500 dark:text-gray-400">Listing Fee</span>
-                  <span className="text-slate-900 dark:text-white font-medium">0.025 ETH</span>
+              <div className="p-5 rounded-2xl bg-light-100 dark:bg-white/5 border border-light-200 dark:border-white/10 space-y-3 mt-4 flex flex-col justify-center">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-slate-500 font-semibold tracking-wide">Network</span>
+                  <span className="px-2.5 py-1 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold uppercase tracking-wider rounded-md border border-green-500/20">Sepolia</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-500 dark:text-gray-400">Network</span>
-                  <span className="text-slate-900 dark:text-white font-medium">Sepolia Testnet</span>
+                <div className="flex justify-between items-center text-sm border-t border-light-200 dark:border-white/10 pt-3">
+                  <span className="text-slate-500 font-semibold tracking-wide">Marketplace Fee</span>
+                  <span className="text-slate-900 dark:text-white font-mono font-bold">0.025 ETH</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* ── Submit Button ── */}
-          <div className="flex justify-end gap-4 pt-4">
+          <div className="flex justify-end pt-6 border-t border-light-200 dark:border-white/10">
             {isConnected ? (
               <button
                 type="submit"
                 disabled={isLoading}
                 id="btn-create-nft"
-                className="btn-primary flex items-center gap-2 text-base px-10 py-4"
+                className="btn-primary flex items-center gap-3 w-full sm:w-auto mt-2"
               >
-                <IoRocketOutline className="text-xl" />
-                Create & List NFT
+                <IoRocketOutline className="text-2xl" />
+                <span>Publish to Marketplace</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={connectWallet}
-                className="btn-primary flex items-center gap-2 text-base px-10 py-4"
+                className="btn-primary flex items-center gap-2 w-full sm:w-auto mt-2"
               >
-                Connect Wallet to Create
+                Connect Wallet First
               </button>
             )}
           </div>
-        </form>
+        </motion.form>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

@@ -16,99 +16,104 @@
 
   body {
     @apply font-sans bg-light-50 text-slate-900 dark:bg-dark-900 dark:text-gray-100 
-           min-h-screen antialiased transition-colors duration-300;
+           min-h-screen antialiased transition-colors duration-500;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
   }
 
   /* Scrollbar styling */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0a0a1a;
+    @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #2a2a4a;
-    border-radius: 4px;
+    @apply bg-dark-400/50 rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a5c;
+    @apply bg-dark-400;
   }
 }
 
 /* ─── Component Classes ──────────────────────────── */
 @layer components {
-  /* Glassmorphism card */
+  /* Glassmorphism card upgraded */
   .glass-card {
-    @apply bg-white/70 dark:bg-surface/80 backdrop-blur-xl 
-           border border-light-200 dark:border-surface-border/50
-           rounded-2xl shadow-card-light dark:shadow-card transition-all duration-300;
+    @apply relative bg-white/40 dark:bg-surface/60 backdrop-blur-xl 
+           border border-white/60 dark:border-white/5
+           rounded-2xl shadow-card-light dark:shadow-card transition-all duration-500 overflow-hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/40 to-transparent dark:from-white/5 dark:to-transparent opacity-0 transition-opacity duration-500 pointer-events-none;
   }
 
   .glass-card:hover {
-    @apply shadow-glow dark:shadow-card-hover border-accent-purple/30 -translate-y-1;
+    @apply shadow-glow-lg dark:shadow-card-hover border-accent-purple/40 dark:border-accent-purple/30 -translate-y-2;
+  }
+
+  .glass-card:hover::before {
+    @apply opacity-100;
   }
 
   /* Gradient text */
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-accent-gradient;
+    @apply bg-clip-text text-transparent bg-accent-gradient font-display font-bold;
   }
 
   /* Primary button */
   .btn-primary {
-    @apply relative px-6 py-3 rounded-xl font-semibold text-white
-           bg-accent-gradient shadow-glow transition-all duration-300
-           hover:shadow-glow-lg hover:scale-[1.02] active:scale-[0.98]
+    @apply relative px-8 py-3 rounded-full font-semibold text-white font-display tracking-wide
+           bg-accent-gradient shadow-glow transition-all duration-300 overflow-hidden
+           hover:shadow-glow-lg hover:scale-[1.03] active:scale-[0.98]
            disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300;
+  }
+  
+  .btn-primary:hover::after {
+    @apply opacity-100;
   }
 
   /* Secondary button */
   .btn-secondary {
-    @apply px-6 py-3 rounded-xl font-semibold text-white
-           bg-surface border border-surface-border
+    @apply px-8 py-3 rounded-full font-semibold text-slate-800 dark:text-white font-display tracking-wide
+           bg-white/50 dark:bg-surface/50 backdrop-blur-md border border-light-300 dark:border-surface-border
            transition-all duration-300
-           hover:border-accent-purple/50 hover:shadow-glow
+           hover:bg-white dark:hover:bg-surface hover:border-accent-purple/50 hover:shadow-glow
            active:scale-[0.98];
   }
 
   /* Input field */
   .input-field {
-    @apply w-full px-4 py-3 bg-dark-700 border border-surface-border
-           rounded-xl text-white placeholder-gray-500
-           focus:outline-none focus:border-accent-purple/50 focus:shadow-glow
+    @apply w-full px-5 py-3.5 bg-white/50 dark:bg-dark-700/50 backdrop-blur-md border border-light-300 dark:border-surface-border
+           rounded-2xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500
+           focus:outline-none focus:border-accent-purple/50 focus:shadow-glow focus:bg-white dark:focus:bg-dark-700
            transition-all duration-300;
   }
 
   /* Skeleton loader */
   .skeleton {
-    @apply bg-gradient-to-r from-surface via-surface-light to-surface
+    @apply bg-gradient-to-r from-light-200 via-light-100 to-light-200 
+           dark:from-surface dark:via-dark-600 dark:to-surface
            bg-[length:200%_100%] animate-shimmer rounded-xl;
   }
 
   /* Section container */
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-
-  /* NFT image container */
-  .nft-image {
-    @apply w-full aspect-square object-cover rounded-xl;
-  }
-
-  /* Badge */
-  .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
-           bg-accent-purple/20 text-accent-purple border border-accent-purple/30;
-  }
-
-  /* Stat card */
-  .stat-card {
-    @apply text-center p-6 glass-card;
+    @apply max-w-7xl mx-auto px-6 sm:px-8 lg:px-12;
   }
 }
 
 /* ─── Utility Classes ────────────────────────────── */
 @layer utilities {
-  /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -117,58 +122,62 @@
     display: none;
   }
 
-  /* Gradient border effect */
-  .gradient-border {
-    position: relative;
+  /* Animated Aurora Background */
+  .bg-aurora {
+    background: 
+      radial-gradient(ellipse at top left, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at top right, rgba(58, 134, 255, 0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at bottom left, rgba(0, 245, 212, 0.1) 0%, transparent 40%),
+      radial-gradient(ellipse at bottom right, rgba(255, 0, 110, 0.1) 0%, transparent 40%);
+    background-size: 200% 200%;
+    animation: aurora 20s ease-in-out infinite alternate;
   }
-  .gradient-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(135deg, #7c3aed, #3b82f6, #06b6d4);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  
+  .dark .bg-aurora {
+    background: 
+      radial-gradient(ellipse at top left, rgba(157, 78, 221, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(58, 134, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(0, 245, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+    background-size: 200% 200%;
+    animation: aurora 20s ease-in-out infinite alternate;
+  }
+}
+
+/* ─── Performance Optimizations ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Optimize effects for smaller screens which often have less GPU power */
+@media (max-width: 768px) {
+  .bg-aurora,
+  .dark .bg-aurora {
+    animation: none;
+    /* Static fallback background */
+    background-size: cover;
   }
 
-  /* Animated background mesh */
-  .bg-mesh {
-    background-image: radial-gradient(
-        at 40% 20%,
-        rgba(124, 58, 237, 0.15) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 80% 0%,
-        rgba(59, 130, 246, 0.1) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 0% 50%,
-        rgba(6, 182, 212, 0.08) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 80% 50%,
-        rgba(236, 72, 153, 0.08) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 0% 100%,
-        rgba(124, 58, 237, 0.1) 0px,
-        transparent 50%
-      );
+  .glass-card {
+    backdrop-filter: blur(8px); /* less expensive blur */
+  }
+
+  .glass-card:hover {
+    transform: none; /* Disable expensive transform on mobile hover */
   }
 }
 
 /* ─── Toast Styles ───────────────────────────────── */
 .toast-custom {
-  background: #111128 !important;
-  color: #f1f5f9 !important;
-  border: 1px solid #2a2a4a !important;
-  border-radius: 12px !important;
+  background: rgba(11, 12, 22, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  color: #fafafa !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4) !important;
 }

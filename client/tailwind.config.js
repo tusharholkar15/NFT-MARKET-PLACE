@@ -5,108 +5,103 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Dark theme palette
+        // Deeper, richer Dark theme palette
         dark: {
-          900: "#050510",
-          800: "#0a0a1a",
-          700: "#0f0f24",
-          600: "#16162e",
-          500: "#1e1e3a",
-          400: "#2a2a4a",
-          300: "#3a3a5c",
+          900: "#030308",
+          800: "#080812",
+          700: "#0c0d1a",
+          600: "#131428",
+          500: "#1a1b36",
+          400: "#22244a",
+          300: "#2f3166",
         },
-        // Light theme palette
+        // Softer, premium Light theme palette
         light: {
-          50: "#f8fafc",
-          100: "#f1f5f9",
-          200: "#e2e8f0",
-          300: "#cbd5e1",
-          400: "#94a3b8",
-          500: "#64748b",
-          600: "#475569",
-          700: "#334155",
+          50: "#fafafa",
+          100: "#f4f4f5",
+          200: "#e4e4e7",
+          300: "#d4d4d8",
+          400: "#a1a1aa",
+          500: "#71717a",
+          600: "#52525b",
+          700: "#3f3f46",
         },
-        // Accent colors
+        // Cyber/Neon Accent colors
         accent: {
-          purple: "#7c3aed",
-          blue: "#3b82f6",
-          cyan: "#06b6d4",
-          pink: "#ec4899",
+          purple: "#9d4edd",
+          blue: "#3a86ff",
+          cyan: "#00f5d4",
+          pink: "#ff006e",
+          amber: "#ffbe0b",
         },
         // Surface colors for cards
         surface: {
-          DEFAULT: "#111128", // default dark surface
-          light: "#1a1a3e",
-          border: "#2a2a4a",
+          DEFAULT: "#0b0c16", // default dark surface
+          light: "#121324",
+          border: "#1f2140",
           white: "#ffffff", // light mode surface
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["Outfit", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Space Grotesk", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "hero-gradient":
-          "linear-gradient(135deg, #0a0a1a 0%, #16162e 50%, #1e1e3a 100%)",
-        "hero-light":
-          "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%)",
-        "card-gradient":
-          "linear-gradient(180deg, rgba(124,58,237,0.08) 0%, rgba(59,130,246,0.04) 100%)",
-        "accent-gradient":
-          "linear-gradient(135deg, #7c3aed 0%, #3b82f6 50%, #06b6d4 100%)",
-        "accent-gradient-hover":
-          "linear-gradient(135deg, #8b5cf6 0%, #60a5fa 50%, #22d3ee 100%)",
+        "hero-gradient": "linear-gradient(135deg, #030308 0%, #0c0d1a 50%, #131428 100%)",
+        "hero-light": "linear-gradient(135deg, #fafafa 0%, #f4f4f5 50%, #e4e4e7 100%)",
+        "card-gradient": "linear-gradient(145deg, rgba(157,78,221,0.05) 0%, rgba(58,134,255,0.05) 100%)",
+        "accent-gradient": "linear-gradient(135deg, #9d4edd 0%, #3a86ff 50%, #00f5d4 100%)",
+        "accent-gradient-hover": "linear-gradient(135deg, #b175ff 0%, #5ba4ff 50%, #2cfbe1 100%)",
       },
       boxShadow: {
-        glow: "0 0 20px rgba(124, 58, 237, 0.3)",
-        "glow-lg": "0 0 40px rgba(124, 58, 237, 0.4)",
-        "glow-blue": "0 0 20px rgba(59, 130, 246, 0.3)",
-        card: "0 4px 30px rgba(0, 0, 0, 0.4)",
-        "card-light": "0 4px 20px rgba(0, 0, 0, 0.05)",
-        "card-hover": "0 8px 40px rgba(124, 58, 237, 0.2)",
+        glow: "0 0 20px rgba(157, 78, 221, 0.4)",
+        "glow-lg": "0 0 40px rgba(157, 78, 221, 0.6)",
+        "glow-cyan": "0 0 20px rgba(0, 245, 212, 0.4)",
+        card: "0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05)",
+        "card-light": "0 8px 32px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.5)",
+        "card-hover": "0 12px 48px rgba(157, 78, 221, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.1)",
       },
       animation: {
-        "fade-in": "fadeIn 0.5s ease-out",
-        "slide-up": "slideUp 0.5s ease-out",
-        "slide-down": "slideDown 0.3s ease-out",
-        "pulse-glow": "pulseGlow 2s ease-in-out infinite",
-        "pulse-urgent": "pulseUrgent 1s ease-in-out infinite",
+        "fade-in": "fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "slide-up": "slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "pulse-glow": "pulseGlow 3s ease-in-out infinite",
         float: "float 6s ease-in-out infinite",
-        shimmer: "shimmer 2s linear infinite",
-        "spin-slow": "spin 3s linear infinite",
+        "float-delayed": "float 6s ease-in-out infinite 3s",
+        shimmer: "shimmer 2.5s linear infinite",
+        aurora: "aurora 20s linear infinite",
       },
       keyframes: {
         fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
+          "0%": { opacity: "0", filter: "blur(4px)" },
+          "100%": { opacity: "1", filter: "blur(0px)" },
         },
         slideUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        slideDown: {
-          "0%": { opacity: "0", transform: "translateY(-10px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+          "0%": { opacity: "0", transform: "translateY(30px)", filter: "blur(4px)" },
+          "100%": { opacity: "1", transform: "translateY(0)", filter: "blur(0px)" },
         },
         pulseGlow: {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(124, 58, 237, 0.2)" },
-          "50%": { boxShadow: "0 0 40px rgba(124, 58, 237, 0.5)" },
-        },
-        pulseUrgent: {
-          "0%, 100%": { transform: "scale(1)", boxShadow: "0 0 0px rgba(239, 68, 68, 0)" },
-          "50%": { transform: "scale(1.05)", boxShadow: "0 0 20px rgba(239, 68, 68, 0.5)" },
+          "0%, 100%": { boxShadow: "0 0 20px rgba(157, 78, 221, 0.2)" },
+          "50%": { boxShadow: "0 0 45px rgba(157, 78, 221, 0.6)" },
         },
         float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
+          "0%, 100%": { transform: "translateY(0) scale(1)" },
+          "50%": { transform: "translateY(-15px) scale(1.02)" },
         },
         shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
+          "0%": { backgroundPosition: "200% 0" },
+          "100%": { backgroundPosition: "-200% 0" },
+        },
+        aurora: {
+          "0%": { backgroundPosition: "0% 0%" },
+          "50%": { backgroundPosition: "100% 100%" },
+          "100%": { backgroundPosition: "0% 0%" },
         },
       },
       backdropBlur: {
         xs: "2px",
+        md: "12px",
+        xl: "24px",
       },
     },
   },

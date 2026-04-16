@@ -8,7 +8,15 @@
 require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
 
-/** @type import('hardhat/config').HardhatUserConfig */
+// Helper to validate private key format (64-character hex string)
+const isValidKey = (key) => {
+  if (!key) return false;
+  const cleanKey = key.startsWith("0x") ? key.slice(2) : key;
+  return /^[0-9a-fA-F]{64}$/.test(cleanKey);
+};
+
+const accounts = isValidKey(process.env.PRIVATE_KEY) ? [process.env.PRIVATE_KEY] : [];
+
 module.exports = {
   solidity: {
     version: "0.8.20",
@@ -25,19 +33,19 @@ module.exports = {
     },
     sepolia: {
       url: process.env.SEPOLIA_RPC_URL || "",
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: accounts,
       chainId: 11155111,
     },
     amoy: {
       url: process.env.POLYGON_AMOY_RPC_URL || "https://rpc-amoy.polygon.technology",
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: accounts,
       chainId: 80002,
     },
     polygon: {
       url: process.env.POLYGON_RPC_URL || "https://polygon-rpc.com",
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: accounts,
       chainId: 137,
-      gasPrice: 35000000000, // 35 gwei — adjust based on network conditions
+      gasPrice: 35000000000,
     },
   },
   paths: {

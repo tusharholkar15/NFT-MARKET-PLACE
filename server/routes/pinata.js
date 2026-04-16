@@ -33,14 +33,21 @@ const upload = multer({
 });
 
 // Initialize Pinata SDK
-const getPinata = () => {
+// Initialize Pinata SDK
+const getPinataConfig = () => {
   const apiKey = process.env.PINATA_API_KEY;
   const secretKey = process.env.PINATA_SECRET_KEY;
 
-  if (!apiKey || !secretKey) {
-    throw new Error(
-      "Pinata API keys not configured. Add PINATA_API_KEY and PINATA_SECRET_KEY to .env"
-    );
+  // Check if keys exist and are NOT placeholders
+  const isConfigured = 
+    apiKey && 
+    secretKey && 
+    apiKey !== "your_pinata_api_key" && 
+    secretKey !== "your_pinata_secret_key";
+
+  if (!isConfigured) {
+    console.log("⚠️  Pinata keys not configured or using placeholders. Switching to Mock IPFS Mode.");
+    return null;
   }
 
   return new pinataSDK(apiKey, secretKey);
@@ -56,22 +63,37 @@ router.post("/upload-file", upload.single("file"), async (req, res, next) => {
       return res.status(400).json({ success: false, error: "No file provided" });
     }
 
-    const pinata = getPinata();
-    const readableStream = fs.createReadStream(req.file.path);
+    const pinata = getPinataConfig();
 
+    // ─── Mock Mode ──────────────────────────────────
+    if (!pinata) {
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      const mockHash = "QmMock" + Math.random().toString(36).substring(2, 12);
+      
+      console.log(`📡 Mock IPFS: Uploaded file ${req.file.originalname}`);
+      
+      // Clean up temp file
+      if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
+
+      return res.json({
+        success: true,
+        ipfsHash: mockHash,
+        pinataUrl: `https://gateway.pinata.cloud/ipfs/${mockHash}`,
+        isMock: true
+      });
+    }
+
+    const readableStream = fs.createReadStream(req.file.path);
     const options = {
-      pinataMetadata: {
-        name: req.file.originalname,
-      },
-      pinataOptions: {
-        cidVersion: 1,
-      },
+      pinataMetadata: { name: req.file.originalname },
+      pinataOptions: { cidVersion: 1 },
     };
 
     const result = await pinata.pinFileToIPFS(readableStream, options);
 
     // Clean up temp file
-    fs.unlinkSync(req.file.path);
+    if (fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path);
 
     res.json({
       success: true,
@@ -102,9 +124,23 @@ router.post("/upload-json", async (req, res, next) => {
       });
     }
 
-    const pinata = getPinata();
+    const pinata = getPinataConfig();
 
-    // Standard NFT metadata format (ERC-721 / OpenSea compatible)
+    // ─── Mock Mode ──────────────────────────────────
+    if (!pinata) {
+      await new Promise(resolve => setTimeout(resolve, 800));
+      const mockHash = "QmMockJson" + Math.random().toString(36).substring(2, 12);
+      
+      console.log(`📡 Mock IPFS: Uploaded metadata for ${name}`);
+
+      return res.json({
+        success: true,
+        ipfsHash: mockHash,
+        pinataUrl: `https://gateway.pinata.cloud/ipfs/${mockHash}`,
+        isMock: true
+      });
+    }
+
     const metadata = {
       name,
       description,
@@ -113,12 +149,8 @@ router.post("/upload-json", async (req, res, next) => {
     };
 
     const options = {
-      pinataMetadata: {
-        name: `${name}-metadata`,
-      },
-      pinataOptions: {
-        cidVersion: 1,
-      },
+      pinataMetadata: { name: `${name}-metadata` },
+      pinataOptions: { cidVersion: 1 },
     };
 
     const result = await pinata.pinJSONToIPFS(metadata, options);

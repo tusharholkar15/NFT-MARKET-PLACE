@@ -7,7 +7,9 @@
  */
 
 const errorHandler = (err, req, res, next) => {
-  console.error("❌ Error:", err.message);
+  const errorMessage = err.message || err.toString() || "Unknown internal error";
+  console.error("❌ Error:", errorMessage);
+  if (!err.message) console.error("   Full Error Detail:", err);
 
   // Multer file size error
   if (err.code === "LIMIT_FILE_SIZE") {
